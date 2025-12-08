@@ -1,16 +1,21 @@
-## Hi there 👋
+# Hi, I'm [Restu](https://www.instagram.com/rstu_im?igsh=MXNtNzlkemdjdDg0bA==) 👋
 
-<!--
-**restumaulana8112-creator/restumaulana8112-creator** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+🏫 Studied at [Samboja Senior High School 1](https://www.instagram.com/smansa_samboja/)</br>
 
-Here are some ideas to get you started:
+---
 
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+🎓 Student sharing about my learning activities in my repositories</br>
+📚 Studied about competitive programming for [OSN](https://osn-onmipa-bpti.kemdikbud.go.id/osn.html)</br>
+📚🖥️ Currently learning about C++ programming languange</br>
+🧩 #learninginpublic in my [TOKI profile](https://tlx.toki.id/profiles/Lana8112)</br>
+🎨 Also I like to learn about graphic design</br>
+
+---
+
+[![Restu's github stats](https://github-readme-stats.vercel.app/api?username=anuraghazra&show_icons=true)](https://github.com/anuraghazra/github-readme-stats)
+
+
+
+
+
+
