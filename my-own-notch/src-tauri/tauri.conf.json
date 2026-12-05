@@ -13,8 +13,8 @@
     "windows": [
       {
         "title": "my-own-notch",
-        "width": 550,
-        "height": 120,
+        "width": 600,
+        "height": 180,
         "decorations": false,
         "transparent": true,
         "alwaysOnTop": true,

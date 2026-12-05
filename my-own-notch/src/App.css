@@ -18,9 +18,18 @@ html, body, #root {
   outline: none;
 }
 
+.notch-container {
+  display: flex;
+  justify-content: center; /* Memastikan notch selalu di tengah secara horizontal */
+  align-items: flex-start;  /* Menempel di bagian atas layar */
+  width: 100vw;
+  height: 100vh;
+  background: transparent;
+  padding-top: 0px; /* Memberikan jarak dari atas layar */
+}
+
 .notch-box {
-  width: 200px;
-  height: 35px;
+  position: relative;
   background-color: #000000;
   border-bottom-left-radius: 20px;
   border-bottom-right-radius: 20px;
@@ -33,22 +42,80 @@ html, body, #root {
   font-family: sans-serif;
   font-size: 12px;
   box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5);
+  pointer-events: auto; /* Supaya area notch bisa menerima klik/hover */
 
 /* Transisi halus menggunakan cubic-bezier */
   transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1), 
               height 0.3s cubic-bezier(0.4, 0, 0.2, 1), 
+              border-radius 0.3s cubic-bezier(0.4, 0, 0.2, 1),
               padding 0.3s ease;
   
   /* Ukuran awal saat tertutup (kecil) */
-  overflow: hidden;
+  width: 200px;
+  height: 35px;
   padding-top: 6px;
+}
+
+/* Kuping lengkungan luar KIRI ATAS */
+.notch-box::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -16px; /* Sama dengan lebar kuping */
+  width: 16px;
+  height: 16px;
+  background: radial-gradient(circle at 0 100%, transparent 16px, #000000 16.5px);
+  pointer-events: none; /* Supaya area transparan tidak menghalangi klik/hover */
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Kuping lengkungan luar KANAN ATAS */
+.notch-box::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: -16px; /* Sama dengan lebar kuping */
+  width: 16px;
+  height: 16px;
+  background: radial-gradient(circle at 100% 100%, transparent 16px, #000000 16.5px);
+  pointer-events: none;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 /* Ukuran saat melebar (expanded) */
 .notch-box.expanded {
   width: 550px;
-  height: 120px;
+  height: 180px;
   padding-top: 10px;
+  border-bottom-left-radius: 30px;
+  border-bottom-right-radius: 30px;
+  pointer-events: auto; /* Supaya area notch bisa menerima klik/hover */
+}
+
+/* Jika ingin ukuran sudut lengkung atas ikut menyesuaikan saat expanded */
+.notch-box.expanded::before,
+.notch-box.expanded::after {
+  width: 20px;
+  height: 20px;
+  background: radial-gradient(circle at 0 100%, transparent 20px, #000000 18.5px);
+}
+.notch-box.expanded::before {
+  left: -20px;
+  background: radial-gradient(circle at 0 100%, transparent 20px, #000000 22.5px);
+}
+.notch-box.expanded::after {
+  right: -20px;
+  background: radial-gradient(circle at 100% 100%, transparent 20px, #000000 22.5px);
+}
+
+/* Tambahkan pembungkus isi agar teks tidak menabrak sudut */
+.notch-inner {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow: hidden;
 }
 
 /* Gaya teks di dalam notch */
