@@ -1,14 +1,27 @@
 import { useState } from "react";
+import { invoke } from "@tauri-apps/api/core";
 import "./App.css";
 
 function App() {
   const [isExpanded, setIsExpanded] = useState<boolean>(false);
 
+  const handleMouseEnter = () => {
+    setIsExpanded(true);
+    // Panggil fungsi Rust untuk memperbesar window
+    invoke("resize_window", { expanded: true });
+  };
+
+  const handleMouseLeave = () => {
+    setIsExpanded(false);
+    // Panggil fungsi Rust untuk mengecilkan kembali window
+    invoke("resize_window", { expanded: false });
+  };
+
   return (
     <div className="notch-container">
       <div 
-        onMouseEnter={() => setIsExpanded(true)}
-        onMouseLeave={() => setIsExpanded(false)}
+        onMouseEnter={handleMouseEnter}
+        onMouseLeave={handleMouseLeave}
         className={`notch-box ${isExpanded ? "expanded" : ""}`}
       >
         <div className="notch-inner">
@@ -16,7 +29,7 @@ function App() {
           
           {isExpanded && (
             <div className="notch-content">
-              ✨ Panel interaktif siap dikembangkan!
+              ✨ Panel Berhasil Membesar!
             </div>
           )}
         </div>

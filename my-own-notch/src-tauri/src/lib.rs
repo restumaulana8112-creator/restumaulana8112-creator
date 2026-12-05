@@ -11,12 +11,25 @@ use windows_sys::Win32::UI::WindowsAndMessaging::{
     SetClassLongPtrW, GetClassLongPtrW, GCL_STYLE, CS_DROPSHADOW
 };
 
+#[tauri::command]
+fn resize_window(app: tauri::AppHandle, expanded: bool) {
+    if let Some(window) = app.webview_windows().get("main") {
+        let _ = if expanded {
+            // Ukuran saat notch membesar (lebar 550, tinggi 180)
+            window.set_size(tauri::Size::Logical(tauri::LogicalSize::new(550.0, 180.0)))
+        } else {
+            // Ukuran saat notch kecil (lebar 232, tinggi 50 - sudah dilebihkan untuk kuping)
+            window.set_size(tauri::Size::Logical(tauri::LogicalSize::new(232.0, 50.0)))
+        };
+    }
+}
+
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     tauri::Builder::default()
         .plugin(tauri_plugin_positioner::init())
         .plugin(tauri_plugin_opener::init())
-        .invoke_handler(tauri::generate_handler![])
+        .invoke_handler(tauri::generate_handler![resize_window])
         .setup(|app| {
             let app_handle = app.handle().clone();
 
